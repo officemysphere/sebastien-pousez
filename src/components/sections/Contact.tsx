@@ -37,7 +37,7 @@ const Contact = () => {
                     >
                         <div>
                             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">
-                                Discutons de vos projets.
+                                Discutons de votre projet.
                             </h2>
                             <p className="text-lg text-slate-400 leading-relaxed max-w-lg">
                                 Une première consultation pour comprendre vos besoins et vous proposer des solutions concrètes, sans engagement.
