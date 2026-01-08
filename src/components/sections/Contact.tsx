@@ -88,21 +88,21 @@ const Contact = () => {
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.2 }}
-                        className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 lg:p-10 shadow-2xl"
+                        className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-5 md:p-8 lg:p-10 shadow-2xl"
                     >
-                        <form className="space-y-8">
+                        <form className="space-y-6 md:space-y-8">
 
                             {/* Needs Selector */}
                             <div className="space-y-4">
                                 <label className="text-sm font-medium text-slate-400 uppercase tracking-wide">Je souhaite discuter de :</label>
-                                <div className="flex flex-wrap gap-3">
+                                <div className="flex flex-wrap gap-2 md:gap-3">
                                     {needs.map((need) => (
                                         <button
                                             key={need}
                                             type="button"
                                             onClick={() => setSelectedNeed(need)}
                                             className={cn(
-                                                "px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 border",
+                                                "px-3 py-2 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-medium transition-all duration-300 border",
                                                 selectedNeed === need
                                                     ? "bg-blue-500 border-blue-500 text-white shadow-lg shadow-blue-500/25"
                                                     : "bg-white/5 border-white/10 text-slate-300 hover:bg-white/10 hover:border-white/20"
@@ -114,35 +114,35 @@ const Contact = () => {
                                 </div>
                             </div>
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
                                 <div className="space-y-2">
                                     <div className={cn(
-                                        "relative group px-4 py-3 bg-white/5 rounded-xl border transition-all duration-300",
+                                        "relative group px-3 py-2.5 md:px-4 md:py-3 bg-white/5 rounded-xl border transition-all duration-300",
                                         focusedField === 'name' ? "border-blue-500 bg-white/10 ring-1 ring-blue-500/20" : "border-white/10 hover:border-white/20"
                                     )}>
-                                        <label htmlFor="name" className="block text-xs text-slate-400 mb-1">Nom Complet</label>
+                                        <label htmlFor="name" className="block text-[10px] md:text-xs text-slate-400 mb-1">Nom Complet</label>
                                         <input
                                             type="text"
                                             id="name"
                                             onFocus={() => setFocusedField('name')}
                                             onBlur={() => setFocusedField(null)}
-                                            className="w-full bg-transparent border-none text-white placeholder-slate-500 focus:ring-0 text-base p-0"
+                                            className="w-full bg-transparent border-none text-white placeholder-slate-500 focus:ring-0 text-sm md:text-base p-0"
                                             placeholder="Sébastien Pousaz"
                                         />
                                     </div>
                                 </div>
                                 <div className="space-y-2">
                                     <div className={cn(
-                                        "relative group px-4 py-3 bg-white/5 rounded-xl border transition-all duration-300",
+                                        "relative group px-3 py-2.5 md:px-4 md:py-3 bg-white/5 rounded-xl border transition-all duration-300",
                                         focusedField === 'email' ? "border-blue-500 bg-white/10 ring-1 ring-blue-500/20" : "border-white/10 hover:border-white/20"
                                     )}>
-                                        <label htmlFor="email" className="block text-xs text-slate-400 mb-1">Email</label>
+                                        <label htmlFor="email" className="block text-[10px] md:text-xs text-slate-400 mb-1">Email</label>
                                         <input
                                             type="email"
                                             id="email"
                                             onFocus={() => setFocusedField('email')}
                                             onBlur={() => setFocusedField(null)}
-                                            className="w-full bg-transparent border-none text-white placeholder-slate-500 focus:ring-0 text-base p-0"
+                                            className="w-full bg-transparent border-none text-white placeholder-slate-500 focus:ring-0 text-sm md:text-base p-0"
                                             placeholder="exemple@email.com"
                                         />
                                     </div>
@@ -151,24 +151,24 @@ const Contact = () => {
 
                             <div className="space-y-2">
                                 <div className={cn(
-                                    "relative group px-4 py-3 bg-white/5 rounded-xl border transition-all duration-300",
+                                    "relative group px-3 py-2.5 md:px-4 md:py-3 bg-white/5 rounded-xl border transition-all duration-300",
                                     focusedField === 'message' ? "border-blue-500 bg-white/10 ring-1 ring-blue-500/20" : "border-white/10 hover:border-white/20"
                                 )}>
-                                    <label htmlFor="message" className="block text-xs text-slate-400 mb-1">Message (Optionnel)</label>
+                                    <label htmlFor="message" className="block text-[10px] md:text-xs text-slate-400 mb-1">Message (Optionnel)</label>
                                     <textarea
                                         id="message"
                                         rows={3}
                                         onFocus={() => setFocusedField('message')}
                                         onBlur={() => setFocusedField(null)}
-                                        className="w-full bg-transparent border-none text-white placeholder-slate-500 focus:ring-0 text-base p-0 resize-none"
+                                        className="w-full bg-transparent border-none text-white placeholder-slate-500 focus:ring-0 text-sm md:text-base p-0 resize-none"
                                         placeholder="Comment puis-je vous aider ?"
                                     />
                                 </div>
                             </div>
 
-                            <Button size="lg" className="w-full h-14 text-lg bg-blue-600 hover:bg-blue-500 text-white rounded-xl shadow-xl shadow-blue-500/20 hover:scale-[1.02] transition-all">
+                            <Button size="lg" className="w-full h-12 md:h-14 text-base md:text-lg bg-blue-600 hover:bg-blue-500 text-white rounded-xl shadow-xl shadow-blue-500/20 hover:scale-[1.02] transition-all">
                                 Envoyer ma demande
-                                <Send className="w-5 h-5 ml-2" />
+                                <Send className="w-4 h-4 md:w-5 md:h-5 ml-2" />
                             </Button>
 
                             <div className="flex items-center justify-center gap-2 text-xs text-slate-500 mt-4">
